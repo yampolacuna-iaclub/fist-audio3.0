@@ -1,0 +1,44 @@
+# Archivos de imágenes grandes (agregar después de generar)
+book/images/*.jpg
+book/images/*.png
+book/images/*.jpeg
+
+# Pero mantener la carpeta
+!book/images/.gitkeep
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Archivos temporales
+*.tmp
+*.temp
+*.swp
+*.bak
+*~
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+
+# Dependencias (si se agregan posteriormente)
+node_modules/
+bower_components/
+
+# Archivos de IDE
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Archivos de build (si se agregan)
+dist/
+build/
+.cache/
+
+# Archivos de ambiente
+.env
+.env.local
+.env.*.local
