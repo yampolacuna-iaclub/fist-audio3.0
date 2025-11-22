@@ -38,6 +38,16 @@ dist/
 build/
 .cache/
 
+# Paquetes de distribución
+packages/
+
+# Archivos temporales de deployment
+netlify.toml
+vercel.json
+.vercel/
+.vercelignore
+.netlify/
+
 # Archivos de ambiente
 .env
 .env.local

@@ -1,0 +1,86 @@
+name: Crear Release y Paquetes
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'  # Se ejecuta cuando se crea un tag como v1.0.0
+  workflow_dispatch:  # Permite ejecución manual
+
+jobs:
+  create-release:
+    name: Crear Release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout código
+        uses: actions/checkout@v4
+
+      - name: Obtener información de versión
+        id: version
+        run: |
+          if [ "${{ github.ref_type }}" = "tag" ]; then
+            VERSION=${{ github.ref_name }}
+          else
+            VERSION="v1.0.0-dev"
+          fi
+          echo "version=$VERSION" >> $GITHUB_OUTPUT
+          echo "Versión: $VERSION"
+
+      - name: Ejecutar build
+        run: |
+          chmod +x deployment/scripts/build.sh
+          ./deployment/scripts/build.sh
+
+      - name: Crear paquetes
+        run: |
+          chmod +x deployment/scripts/package.sh
+          ./deployment/scripts/package.sh
+
+      - name: Listar paquetes creados
+        run: |
+          echo "Paquetes creados:"
+          ls -lh packages/
+
+      - name: Crear Release
+        uses: softprops/action-gh-release@v1
+        if: github.ref_type == 'tag'
+        with:
+          files: |
+            packages/*.zip
+            packages/checksums-*.txt
+          body: |
+            ## 📦 El Viaje de las 2 Revoluciones Industriales - ${{ steps.version.outputs.version }}
+
+            ### Paquetes Disponibles
+
+            - **Full**: Paquete completo con documentación
+            - **Book Only**: Solo el libro para usuarios finales
+            - **Source**: Código fuente para desarrolladores
+
+            ### Instalación
+
+            1. Descarga el paquete que prefieras
+            2. Extrae el archivo ZIP
+            3. Abre `index.html` en tu navegador
+
+            ### Checksums
+
+            Verifica la integridad de los archivos con los checksums SHA256 incluidos.
+
+            ---
+
+            **Fecha de build**: ${{ github.event.head_commit.timestamp }}
+            **Commit**: ${{ github.sha }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Generar reporte de release
+        run: |
+          echo "════════════════════════════════════════"
+          echo "✅ Release creado exitosamente!"
+          echo "════════════════════════════════════════"
+          echo "Versión: ${{ steps.version.outputs.version }}"
+          echo "Paquetes:"
+          ls packages/*.zip
+          echo "════════════════════════════════════════"

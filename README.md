@@ -57,17 +57,36 @@ npx serve book
 
 ```
 fist-audio3.0/
-└── book/
-    ├── index.html          # Archivo principal del libro
-    ├── styles.css          # Estilos y diseño
-    ├── script.js           # Funcionalidad interactiva
-    ├── IMAGE_PROMPTS.md    # Prompts para generar imágenes con IA
-    ├── images/             # Carpeta para las imágenes
-    │   ├── cover.jpg
-    │   ├── page-2.jpg
-    │   ├── page-3.jpg
-    │   └── ... (hasta page-18.jpg)
-    └── assets/             # Recursos adicionales
+├── book/                  # Código fuente del libro
+│   ├── index.html        # Archivo principal del libro
+│   ├── styles.css        # Estilos y diseño
+│   ├── script.js         # Funcionalidad interactiva
+│   ├── IMAGE_PROMPTS.md  # Prompts para generar imágenes con IA
+│   ├── QUICK_START.md    # Guía rápida
+│   ├── images/           # Carpeta para las imágenes
+│   │   ├── cover.jpg
+│   │   ├── page-2.jpg
+│   │   └── ... (hasta page-18.jpg)
+│   └── assets/           # Recursos adicionales
+├── deployment/           # Sistema de deployment
+│   ├── scripts/         # Scripts de build y deploy
+│   │   ├── build.sh
+│   │   ├── package.sh
+│   │   ├── deploy-github-pages.sh
+│   │   ├── deploy-netlify.sh
+│   │   └── deploy-vercel.sh
+│   ├── configs/         # Configuraciones
+│   │   ├── netlify.toml
+│   │   └── vercel.json
+│   ├── DEPLOYMENT.md    # Guía completa de deployment
+│   └── README.md        # Documentación de scripts
+├── .github/
+│   └── workflows/       # GitHub Actions CI/CD
+│       ├── deploy.yml   # Deploy automático
+│       └── release.yml  # Releases automáticos
+├── dist/                # Archivos generados (build)
+├── packages/            # Paquetes ZIP para distribución
+└── README.md            # Este archivo
 ```
 
 ## 🎨 Generación de Imágenes
@@ -279,6 +298,54 @@ Para problemas, sugerencias o mejoras:
 - Consulta los comentarios en el código
 - Abre un issue en el repositorio
 - Contacta al desarrollador
+
+## 🚀 Sistema de Delivery y Deployment
+
+Este proyecto incluye un **sistema completo de deployment** para distribuir el libro en múltiples plataformas.
+
+### Quick Start - Deploy
+
+```bash
+# 1. Build del proyecto
+./deployment/scripts/build.sh
+
+# 2. Deploy (elige tu plataforma)
+./deployment/scripts/deploy-github-pages.sh    # GitHub Pages
+./deployment/scripts/deploy-netlify.sh         # Netlify
+./deployment/scripts/deploy-vercel.sh          # Vercel
+```
+
+### Plataformas Soportadas
+
+- ✅ **GitHub Pages** - Deploy automático con GitHub Actions
+- ✅ **Netlify** - Deploy con CLI o Git integration
+- ✅ **Vercel** - Deploy ultra-rápido
+- ✅ **Cualquier servidor** - Build y deployment manual
+
+### Empaquetado para Distribución
+
+```bash
+./deployment/scripts/package.sh
+```
+
+Genera 3 tipos de paquetes ZIP:
+- 📦 **Full** - Paquete completo con documentación
+- 📦 **Book Only** - Solo el libro para usuarios finales
+- 📦 **Source** - Código fuente para desarrolladores
+
+### CI/CD Automático
+
+El proyecto incluye GitHub Actions para:
+- ✅ Deploy automático a GitHub Pages en cada push
+- ✅ Creación de releases con paquetes al crear tags
+
+### Documentación Completa
+
+Para instrucciones detalladas de deployment, consulta:
+
+**→ [deployment/DEPLOYMENT.md](deployment/DEPLOYMENT.md)** - Guía completa de deployment
+
+**→ [deployment/README.md](deployment/README.md)** - Documentación de scripts
 
 ## 🎯 Roadmap Futuro
 
